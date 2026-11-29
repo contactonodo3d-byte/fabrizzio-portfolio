@@ -259,5 +259,55 @@ export const imageVariants = {
       "src": "/images/work/social-media-960w.webp",
       "width": 960
     }
+  ],
+  "/images/selected/bad-liar/website-draft-1.webp": [
+    {
+      "src": "/images/selected/bad-liar/website-draft-1-640w.webp",
+      "width": 640
+    },
+    {
+      "src": "/images/selected/bad-liar/website-draft-1-960w.webp",
+      "width": 960
+    }
+  ],
+  "/images/selected/acuo-redes/098.webp": [
+    {
+      "src": "/images/selected/acuo-redes/098-640w.webp",
+      "width": 640
+    }
+  ],
+  "/expo/assets/delta-photo-general.webp": [
+    {
+      "src": "/expo/assets/delta-photo-general-640w.webp",
+      "width": 640
+    },
+    {
+      "src": "/expo/assets/delta-photo-general-960w.webp",
+      "width": 960
+    },
+    {
+      "src": "/expo/assets/delta-photo-general-1280w.webp",
+      "width": 1280
+    }
+  ],
+  "/expo/assets/delta-photo-opportunity.webp": [
+    {
+      "src": "/expo/assets/delta-photo-opportunity-640w.webp",
+      "width": 640
+    },
+    {
+      "src": "/expo/assets/delta-photo-opportunity-960w.webp",
+      "width": 960
+    }
+  ],
+  "/expo/assets/delta-photo-activation.webp": [
+    {
+      "src": "/expo/assets/delta-photo-activation-640w.webp",
+      "width": 640
+    },
+    {
+      "src": "/expo/assets/delta-photo-activation-960w.webp",
+      "width": 960
+    }
   ]
 };
