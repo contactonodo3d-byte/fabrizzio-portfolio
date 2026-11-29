@@ -211,7 +211,7 @@ ${section('Let’s discuss your stand', [
 const credit = '<p>I contributed to the projects in this portfolio. I led the full scope on some and contributed to specific stages or deliverables on others. Many were completed through agencies or in collaboration with other people and teams.</p>';
 
 function caseShell({ eyebrow, title, summary, sections, galleries, links }) {
-  return `<main id="main-content" class="case-page container"><a class="case-back text-link" href="/en/work/">← Back to projects</a><header class="case-intro"><div class="eyebrow">${escapeHtml(eyebrow)}</div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(summary)}</p></header><div class="case-story">${sections.join('')}</div>${galleries.join('')}${relatedLinks(links)}${credit}</main>`;
+  return `<main id="main-content" class="case-page container"><a class="case-back text-link" href="/en/work/">← Back to projects</a><header class="case-intro"><div class="eyebrow">${escapeHtml(eyebrow)}</div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(summary)}</p></header><div class="case-story">${sections.join('')}</div>${galleries.join('')}${relatedLinks(links)}<p><a class="text-link" href="/en/services/">Services</a></p>${credit}</main>`;
 }
 
 const elDelta = {

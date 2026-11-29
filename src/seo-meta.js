@@ -26,6 +26,36 @@ export function projectDescription(project) {
   return project.note || project.overview || '';
 }
 
+const caseTitles = {
+  es: {
+    'adm-human-rights-report': 'ADM · Informe de derechos humanos 2022 · Fabrizzio Ruiz',
+    'abrazo-de-oso': 'PWR × Patagonia · Abrazo de Oso · Fabrizzio Ruiz',
+  },
+  en: {
+    'adm-human-rights-report': 'ADM · 2022 human rights report · Fabrizzio Ruiz',
+    'abrazo-de-oso': 'PWR × Patagonia · Abrazo de Oso · Fabrizzio Ruiz',
+  },
+};
+
+const caseDescriptions = {
+  es: {
+    'client-logos': 'Una selección de trabajos de diseño de logotipos de clientes anteriores. El listado original del portfolio destaca la calidad y la entrega a tiempo.',
+    'pitch-decks': 'Informe corporativo de una marca multinacional, preparado según las guías de marca. Incluye presentación en PDF, Google Slides editable y archivo PPTX.',
+  },
+  en: {
+    'client-logos': 'Selected logo designs from previous client projects, shown in this portfolio. The earlier listing highlights quality and timely delivery.',
+    'pitch-decks': 'A multinational brand report prepared to brand guidelines, delivered as a PDF presentation, an editable Google Slides file, and a PPTX file.',
+  },
+};
+
+export function caseMetaTitle(project, language = 'es') {
+  return caseTitles[language]?.[project.slug] || projectTitle(project);
+}
+
+export function caseMetaDescription(project, language = 'es') {
+  return caseDescriptions[language]?.[project.slug] || projectDescription(project);
+}
+
 const images = {
   foody: { image: '/images/selected/foody/foto-5.webp', imageAlt: 'Stand Foody durante la feria', width: 1280, height: 720 },
   casa: { image: '/images/selected/casa-albirroja/expo-nocturna.webp', imageAlt: 'Indufar · Casa Albirroja, stand en feria', width: 1536, height: 1024 },

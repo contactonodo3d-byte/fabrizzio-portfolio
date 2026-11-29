@@ -29,6 +29,12 @@ for (const extra of [
   '/images/work/brand-identity.webp',
   '/images/work/archviz.webp',
   '/expo/assets/gestecner-op1-render.webp',
+  '/images/selected/bad-liar/website-draft-1.webp',
+  '/images/selected/acuo-redes/098.webp',
+  '/images/selected/kamelio/mockup-extra-4.webp',
+  '/expo/assets/delta-photo-general.webp',
+  '/expo/assets/delta-photo-opportunity.webp',
+  '/expo/assets/delta-photo-activation.webp',
 ]) files.add(extra);
 
 const variants = {};

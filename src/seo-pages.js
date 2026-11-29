@@ -4,7 +4,7 @@ import { selectedProjects, caseGallery } from './selected-projects.js';
 import { contact as expoContact } from './expo-contact.js';
 import { localizedHref, languageSwitchTargets } from './locale-path.js';
 import {
-  ORIGIN, pageMeta, jsonLdScript, personJsonLd, professionalServiceJsonLd, creativeWorkJsonLd, projectTitle, projectDescription,
+  ORIGIN, pageMeta, jsonLdScript, personJsonLd, professionalServiceJsonLd, creativeWorkJsonLd, caseMetaTitle, caseMetaDescription,
   hreflangLinks, ENTITY_STATEMENT,
 } from './seo-meta.js';
 import {
@@ -197,7 +197,7 @@ function servicesBody(language, copy, services) {
     const more = language === 'en' && service.id === 'white-label' ? '<p><a href="/en/white-label-design/">White-label design for US and Canadian agencies</a></p>' : language === 'en' && service.id === 'spatial' ? '<p><a href="/en/trade-show-booth-design/">Trade show booth design for exhibit builders</a></p>' : '';
     return `<section id="${service.id}" class="service-detail"><span class="eyebrow">${service.number}</span><div><h2>${escapeHtml(service.title)}</h2><p>${escapeHtml(service.body)}</p><ul>${service.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>${more}</div><a href="${L('/contact/')}">${ask}</a></section>`;
   }).join('');
-  return `<main id="main-content" class="inner-page container"><div class="page-intro"><div class="eyebrow">${escapeHtml(copy.services.kicker)}</div><h1>${display(copy.services.title)}</h1><p>${escapeHtml(copy.services.intro)}</p></div>${blocks}<section class="monthly"><div class="eyebrow">${escapeHtml(copy.services.monthlyKicker)}</div><h2>${escapeHtml(copy.services.monthlyTitle)}</h2><p>${escapeHtml(copy.services.monthlyBody)}</p><a class="button button-dark" href="${L('/contact/')}">${escapeHtml(copy.services.monthlyButton)}</a></section><p class="editorial-note">${escapeHtml(copy.services.note)}</p></main>`;
+  return `<main id="main-content" class="inner-page container"><div class="page-intro"><div class="eyebrow">${escapeHtml(copy.services.kicker)}</div><h1>${display(copy.services.title)}</h1><p>${escapeHtml(copy.services.intro)}</p></div>${blocks}<section class="monthly"><div class="eyebrow">${escapeHtml(copy.services.monthlyKicker)}</div><h2>${escapeHtml(copy.services.monthlyTitle)}</h2><p>${escapeHtml(copy.services.monthlyBody)}</p><a class="button button-dark" href="${L('/contact/')}">${escapeHtml(copy.services.monthlyButton)}</a></section><p class="editorial-note">${escapeHtml(copy.services.note)}</p>${language === 'es' ? '<p class="editorial-note">En inglés: <a href="/en/white-label-design/">diseño white-label para agencias</a> y <a href="/en/trade-show-booth-design/">diseño de stands para ferias</a>.</p>' : ''}</main>`;
 }
 
 function aboutBody(language, copy) {
@@ -249,16 +249,17 @@ function projectBody(project, language) {
   const L = (href) => localizedHref(language, href);
   const backLabel = language === 'en' ? '← Back to projects' : '← Volver a proyectos';
   const back = `<a class="case-back text-link" href="${L('/work/')}">${backLabel}</a>`;
+  const servicesCta = `<p><a class="text-link" href="${L('/services/')}">${language === 'en' ? 'Services' : 'Servicios'}</a></p>`;
   const intro = `<header class="case-intro"><div class="eyebrow">${escapeHtml(project.label)}</div><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.note || project.overview || '')}</p></header>`;
   if (project.gallery) {
-    return `<main id="main-content" class="case-page container">${back}${intro}${caseGallery(project, language)}</main>`;
+    return `<main id="main-content" class="case-page container">${back}${intro}${caseGallery(project, language)}${servicesCta}</main>`;
   }
   const figure = project.thumbnail ? `<figure class="case-image">${img(project.thumbnail, `${project.title} · ${project.label}`, project.width, project.height, 'eager', imageSizes.case, { fetchPriority: 'high' })}<figcaption>${escapeHtml(project.source || '')}</figcaption></figure>` : '';
   const deliverables = (project.deliverables || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
   const external = project.externalUrl ? `<p><a class="text-link" href="${project.externalUrl}">${language === 'en' ? 'View the project' : 'Ver el proyecto'}</a></p>` : '';
   const source = project.slug === 'client-logos' ? '' : `<section><div class="eyebrow">Project source</div><p>${escapeHtml(project.source || '')}</p>${external}</section>`;
   const externalOnly = project.slug === 'client-logos' && external ? external : '';
-  return `<main id="main-content" class="case-page container">${back}${intro}${figure}<div class="case-details"><section><div class="eyebrow">Overview</div><p>${escapeHtml(project.overview || '')}</p></section><section><div class="eyebrow">Deliverables</div><ul>${deliverables}</ul></section>${source}</div>${externalOnly}</main>`;
+  return `<main id="main-content" class="case-page container">${back}${intro}${figure}<div class="case-details"><section><div class="eyebrow">Overview</div><p>${escapeHtml(project.overview || '')}</p></section><section><div class="eyebrow">Deliverables</div><ul>${deliverables}</ul></section>${source}</div>${externalOnly}${servicesCta}</main>`;
 }
 
 function projectMeta(project, language, copy) {
@@ -283,8 +284,8 @@ function projectMeta(project, language, copy) {
   const fallback = pageMeta[language]['/about/'];
   const path = localizedHref(language, project.href);
   return {
-    title: projectTitle(project),
-    description: projectDescription(project),
+      title: caseMetaTitle(project, language),
+    description: caseMetaDescription(project, language),
     path,
     language,
     copy,
@@ -436,7 +437,6 @@ function legacyRedirects(projects) {
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
-<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${ORIGIN}${target}">
 <meta http-equiv="refresh" content="0;url=${target}">
 <script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script>
@@ -450,7 +450,6 @@ function legacyRedirects(projects) {
 <head>
 <meta charset="utf-8">
 <title>Proyectos · Fabrizzio Ruiz</title>
-<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${ORIGIN}/work/">
 <meta http-equiv="refresh" content="0;url=/work/">
 <script>(function(){var known=${slugs};var slug=new URLSearchParams(location.search).get("project");var target=(slug&&known.indexOf(slug)!==-1)?"/work/"+slug+"/":"/work/";location.replace(target+location.hash);})();</script>

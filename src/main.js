@@ -4,7 +4,7 @@ import { workBrowser, returnToProject } from './work-browser.js';
 import { selectedProjects, caseGallery, setupMediaViewer } from './selected-projects.js';
 import { site, isHiddenProject, copy as englishCopy, projects as englishProjects, heroCovers as englishCovers, services as englishServices, labEntries } from './content.js';
 import { locales } from './translations.js';
-import { ORIGIN, absoluteUrl, metaFor, projectTitle, projectDescription } from './seo-meta.js';
+import { ORIGIN, absoluteUrl, metaFor, caseMetaTitle, caseMetaDescription } from './seo-meta.js';
 import { imageTag, imageSizes } from './responsive-image.js';
 import { languageFromPath, localizedHref, stripLocale, languageSwitchTargets } from './locale-path.js';
 import { englishAboutBody, englishCaseBody, englishCases, englishNavLinks, englishWorkLead, tradeShowBody, whiteLabelBody } from './approved-english.js';
@@ -230,8 +230,8 @@ function caseStudy(slug) {
     return `<main class="inner-page container"><div class="page-intro"><div class="eyebrow">${ui.notFound}</div><h1>${ui.notFoundTitle}</h1><p>${copy.work.intro}</p><a class="text-link" href="${L('/work/')}">${copy.navigation.work} <span>${icon('arrow')}</span></a></div></main>`;
   }
   applyRouteMeta(L(`/work/${project.slug}/`), {
-    title: projectTitle(project),
-    description: projectDescription(project),
+    title: caseMetaTitle(project, language),
+    description: caseMetaDescription(project, language),
     image: project.thumbnail,
     imageAlt: project.title,
     width: project.width,
@@ -243,6 +243,7 @@ function caseStudy(slug) {
       <a class="case-back text-link" href="${returnToProject(project.slug, language)}">← ${backLabel}</a>
       <header class="case-intro"><div class="eyebrow">${project.label}</div><h1>${project.title}</h1><p>${project.note}</p></header>
       ${caseGallery(project, language)}
+      <p><a class="text-link" href="${L('/services/')}">${language === 'en' ? 'Services' : 'Servicios'}</a></p>
     </main>`;
   }
   const related = projects.filter(({ slug }) => slug !== project.slug).slice(0, 3);
@@ -252,13 +253,14 @@ function caseStudy(slug) {
     ${project.thumbnail ? `<figure class="case-image">${imageTag({ src: project.thumbnail, alt: `${project.title} · ${project.label}`, width: project.width || (project.thumbnail.includes('/skylinq.') ? 1600 : 1200), height: project.height || (project.thumbnail.includes('/skylinq.') ? 1250 : 938), loading: 'eager', sizes: imageSizes.case, fetchPriority: 'high' })}<figcaption>${project.source}</figcaption></figure>` : ''}
     <div class="case-details"><section><div class="eyebrow">Overview</div><p>${project.overview}</p></section><section><div class="eyebrow">Deliverables</div><ul>${project.deliverables.map((item) => `<li>${item}</li>`).join('')}</ul></section>${project.slug === 'client-logos' ? '' : `<section><div class="eyebrow">Project source</div><p>Selected work from ${project.source}.</p>${project.externalUrl ? `<a class="text-link" href="${project.externalUrl}" target="_blank" rel="noreferrer">${project.slug === 'skylinq' || project.slug === 'law-group' || project.slug === 'vista-digital' ? 'Visit website' : 'View profile'} <span>${icon('arrow')}</span></a>` : ''}</section>`}</div>
     <section class="case-related"><div class="section-head"><div><div class="eyebrow">More selected work</div><h2>Keep looking.</h2></div><a class="text-link" href="${L('/work/')}">All work <span>${icon('arrow')}</span></a></div><div class="project-grid">${related.map((item) => projectCard(item)).join('')}</div></section>
+    <p><a class="text-link" href="${L('/services/')}">${language === 'en' ? 'Services' : 'Servicios'}</a></p>
   </main>`;
 }
 
 function services() { return `<main class="inner-page container"><div class="page-intro"><div class="eyebrow">${copy.services.kicker}</div><h1>${display(copy.services.title)}</h1><p>${copy.services.intro}</p></div><div class="services-list">${serviceOptions.map(({ id, number, title, body, items }) => {
   const more = language === 'en' && id === 'white-label' ? '<p><a href="/en/white-label-design/">White-label design for US and Canadian agencies</a></p>' : language === 'en' && id === 'spatial' ? '<p><a href="/en/trade-show-booth-design/">Trade show booth design for exhibit builders</a></p>' : '';
   return `<section id="${id}" class="service-detail"><span class="eyebrow">${number} / ${ui.service}</span><div><h2>${title}</h2><p>${body}</p><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>${more}</div><a class="round-arrow small" href="${L('/contact/')}" aria-label="${ui.inquire} ${title}">${icon('arrow')}</a></section>`;
-}).join('')}</div><section class="monthly"><div class="eyebrow">${copy.services.monthlyKicker}</div><div><h2>${copy.services.monthlyTitle}</h2><p>${copy.services.monthlyBody}</p></div><a class="button button-dark" href="${L('/contact/')}">${copy.services.monthlyButton} <span>${icon('arrow')}</span></a></section><p class="editorial-note">${copy.services.note}</p></main>`; }
+}).join('')}</div><section class="monthly"><div class="eyebrow">${copy.services.monthlyKicker}</div><div><h2>${copy.services.monthlyTitle}</h2><p>${copy.services.monthlyBody}</p></div><a class="button button-dark" href="${L('/contact/')}">${copy.services.monthlyButton} <span>${icon('arrow')}</span></a></section><p class="editorial-note">${copy.services.note}</p>${language === 'es' ? '<p class="editorial-note">En inglés: <a href="/en/white-label-design/">diseño white-label para agencias</a> y <a href="/en/trade-show-booth-design/">diseño de stands para ferias</a>.</p>' : ''}</main>`; }
 
 function about() { if (language === 'en') return englishAboutBody(); return `<main class="inner-page container"><div class="page-intro"><div class="eyebrow">${copy.about.kicker}</div><h1>${display(copy.about.title)}</h1><p>${copy.about.intro}</p></div><div class="about-layout"><figure class="about-portrait">${imageTag({ src: '/images/fabrizzio-x.webp', alt: 'Fabrizzio Ruiz', width: 400, height: 400, loading: 'eager' })}<figcaption><a href="https://x.com/fabrizzioruiz_">@fabrizzioruiz_</a></figcaption></figure><div class="about-copy"><div class="eyebrow">${copy.about.sectionKicker}</div><h2>${display(copy.about.sectionTitle)}</h2><p>${copy.about.paragraph1}</p><p>${copy.about.paragraph2}</p><p>${copy.about.paragraph3}</p><a class="text-link" href="${L('/contact/')}">${copy.about.contactLink} <span>${icon('arrow')}</span></a></div></div></main>`; }
 
